@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador ISDB-Tb</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Configuración de Transmisión ISDB-Tb</h1>
+        
+        <div class="config-global">
+            <label for="guardInterval">Intervalo de Guarda (α):</label>
+            <select id="guardInterval">
+                <option value="0.25">1/4</option>
+                <option value="0.125">1/8</option>
+                <option value="0.0625">1/16</option>
+                <option value="0.03125" selected>1/32</option> </select>
+        </div>
+
+        <div class="tabla-responsiva">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Capa</th>
+                        <th>Segmentos (n)</th>
+                        <th>Modulación</th>
+                        <th>Tasa de Código (Rc)</th>
+                        <th>Tasa de Datos (Mbps)</th>
+                    </tr>
+                </thead>
+                <tbody id="capas-body">
+                    
+                    <tr id="fila-A">
+                        <td><strong>Capa A</strong></td>
+                        <td>
+                            <input type="number" id="seg-A" min="0" max="13" value="0">
+                        </td>
+                        <td>
+                            <select id="mod-A">
+                                <option value="2">DQPSK / QPSK</option>
+                                <option value="4">16-QAM</option>
+                                <option value="6">64-QAM</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="rc-A">
+                                <option value="0.5">1/2</option>
+                                <option value="0.6667">2/3</option>
+                                <option value="0.75">3/4</option>
+                                <option value="0.8333">5/6</option>
+                                <option value="0.875">7/8</option>
+                            </select>
+                        </td>
+                        <td class="resultado" id="tasa-A">0.00</td>
+                    </tr>
+
+                    <tr id="fila-B">
+                        <td><strong>Capa B</strong></td>
+                        <td>
+                            <input type="number" id="seg-B" min="0" max="13" value="0">
+                        </td>
+                        <td>
+                            <select id="mod-B">
+                                <option value="2">DQPSK / QPSK</option>
+                                <option value="4">16-QAM</option>
+                                <option value="6">64-QAM</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="rc-B">
+                                <option value="0.5">1/2</option>
+                                <option value="0.6667">2/3</option>
+                                <option value="0.75">3/4</option>
+                                <option value="0.8333">5/6</option>
+                                <option value="0.875">7/8</option>
+                            </select>
+                        </td>
+                        <td class="resultado" id="tasa-B">0.00</td>
+                    </tr>
+
+                    <tr id="fila-C">
+                        <td><strong>Capa C</strong></td>
+                        <td>
+                            <input type="number" id="seg-C" min="0" max="13" value="0">
+                        </td>
+                        <td>
+                            <select id="mod-C">
+                                <option value="2">DQPSK / QPSK</option>
+                                <option value="4">16-QAM</option>
+                                <option value="6">64-QAM</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="rc-C">
+                                <option value="0.5">1/2</option>
+                                <option value="0.6667">2/3</option>
+                                <option value="0.75">3/4</option>
+                                <option value="0.8333">5/6</option>
+                                <option value="0.875">7/8</option>
+                            </select>
+                        </td>
+                        <td class="resultado" id="tasa-C">0.00</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel-resultados">
+            <p>Segmentos Totales Usados: <span id="total-segmentos">0</span> / 13</p>
+            <p id="mensaje-error" style="color: red; display: none;">¡Error de Norma! Has superado el límite de 13 segmentos.</p>
+            <h2>Tasa de Datos Total: <span id="total-tasa">0.00</span> Mbps</h2>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
